@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [[0.11.0](https://github.com/Devolutions/mongodm-rs/compare/v0.10.2...v0.11.0)] - 2026-12-09
+
+### <!-- 6 -->Documentation
+
+- Allow approved intent edits ([#56](https://github.com/Devolutions/mongodm-rs/issues/56)) ([1a92d41ce4](https://github.com/Devolutions/mongodm-rs/commit/1a92d41ce4e6670cce5b2d149dc299d051412360)) 
+
+  Allow intent-file edits only when a human has approved the exact text
+  and its placement.
+  Preserve human control over every other change and require conflicts
+  with intent to be resolved by a human.
+
+### <!-- 7 -->Build
+
+- [**breaking**] Use aws-lc-rs for the rustls feature ([#57](https://github.com/Devolutions/mongodm-rs/issues/57)) ([34c0959e76](https://github.com/Devolutions/mongodm-rs/commit/34c0959e76041fe3bb9e748c0fa330fc4e7a86e4)) 
+
+  The `rustls` feature now enables `mongodb/rustls-tls-aws-lc` instead of
+  `mongodb/rustls-tls`, so mongodm no longer builds or links ring.
+
+
+
 ## [[0.10.2](https://github.com/Devolutions/mongodm-rs/compare/v0.10.1...v0.10.2)] - 2026-08-07
 
 ### <!-- 4 -->Bug Fixes
