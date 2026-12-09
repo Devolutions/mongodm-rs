@@ -17,7 +17,7 @@ compat-3-0-0 = ["mongodb/compat-3-0-0", "bson2"]
 compat-3-3-0 = ["mongodb/compat-3-3-0", "bson3"]
 bson-3 = ["mongodb/bson-3"]
 openssl = ["mongodb/openssl-tls"]
-rustls = ["mongodb/rustls-tls"]
+rustls = ["mongodb/rustls-tls-aws-lc"]
 chrono = ["bson2?/chrono-0_4", "bson3?/chrono-0_4"]
 
 [dependencies]
