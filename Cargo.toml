@@ -1,6 +1,6 @@
 [package]
 name = "mongodm"
-version = "0.11.0"
+version = "0.12.0"
 authors = ["Devolutions Inc. <infos@devolutions.net>"]
 edition = "2024"
 description = "A thin ODM layer for mongodb"

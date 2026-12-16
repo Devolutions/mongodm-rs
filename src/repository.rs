@@ -11,10 +11,49 @@ use mongodb::bson::{deserialize_from_document, serialize_to_bson};
 use mongodb::bson::{from_document as deserialize_from_document, to_bson as serialize_to_bson};
 
 use mongodb::error::Result;
+use mongodb::options::Collation;
 use mongodb::options::{CollectionOptions, UpdateOptions};
 use serde::Deserialize;
 use std::borrow::Borrow;
 use std::ops::Deref;
+
+/// Serializes a collation without requiring `serde::Serialize` on `mongodb::options::Collation`.
+///
+/// MongoDB 3.11 moved collation serialization behind an internal trait. This produces the same
+/// MongoDB document shape from the public collation fields.
+// UNTESTED: Field names and value encodings must match MongoDB's collation wire format. Re-check
+// this serializer when upgrading mongodb or adding a field to `Collation`.
+fn serialize_collation(collation: &Collation) -> Document {
+    let mut document = Document::new();
+    document.insert("locale", collation.locale.clone());
+
+    if let Some(strength) = collation.strength {
+        document.insert("strength", u32::from(strength) as i32);
+    }
+    if let Some(case_level) = collation.case_level {
+        document.insert("caseLevel", case_level);
+    }
+    if let Some(case_first) = collation.case_first {
+        document.insert("caseFirst", case_first.as_str());
+    }
+    if let Some(numeric_ordering) = collation.numeric_ordering {
+        document.insert("numericOrdering", numeric_ordering);
+    }
+    if let Some(alternate) = collation.alternate {
+        document.insert("alternate", alternate.as_str());
+    }
+    if let Some(max_variable) = collation.max_variable {
+        document.insert("maxVariable", max_variable.as_str());
+    }
+    if let Some(normalization) = collation.normalization {
+        document.insert("normalization", normalization);
+    }
+    if let Some(backwards) = collation.backwards {
+        document.insert("backwards", backwards);
+    }
+
+    document
+}
 
 /// Represents an individual update operation for the `bulk_update` function.
 #[derive(Debug)]
@@ -367,7 +406,7 @@ impl<M: Send + Sync> CollectionExt for mongodb::Collection<M> {
                     doc.insert("upsert", upsert);
                 }
                 if let Some(ref collation) = options.collation {
-                    doc.insert("collation", serialize_to_bson(collation)?);
+                    doc.insert("collation", serialize_collation(collation));
                 }
                 if let Some(ref array_filters) = options.array_filters {
                     doc.insert("arrayFilters", array_filters);
